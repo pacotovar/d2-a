@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="D2-A">
+  <title>D2-A &mdash; Unit&eacute;s 5 &amp; 6</title>
+  <!-- Ic&ocirc;ne immeuble + fourchette &mdash; th&egrave;me violet fonc&eacute; + lavande -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%231a0d2e'/%3E%3C!-- Immeuble --%3E%3Crect x='28' y='52' width='68' height='80' rx='3' fill='none' stroke='%23a78bfa' stroke-width='3'/%3E%3Crect x='36' y='62' width='12' height='12' rx='1' fill='%23a78bfa' opacity='.5'/%3E%3Crect x='55' y='62' width='12' height='12' rx='1' fill='%23a78bfa' opacity='.5'/%3E%3Crect x='74' y='62' width='12' height='12' rx='1' fill='%23a78bfa' opacity='.5'/%3E%3Crect x='36' y='82' width='12' height='12' rx='1' fill='%23a78bfa' opacity='.5'/%3E%3Crect x='55' y='82' width='12' height='12' rx='1' fill='%23a78bfa' opacity='.5'/%3E%3Crect x='74' y='82' width='12' height='12' rx='1' fill='%23a78bfa' opacity='.5'/%3E%3Crect x='50' y='104' width='24' height='28' rx='2' fill='%23a78bfa' opacity='.35'/%3E%3C!-- Fourchette --%3E%3Cline x1='118' y1='45' x2='118' y2='135' stroke='%23c4b5fd' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='110' y1='45' x2='110' y2='72' stroke='%23c4b5fd' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='126' y1='45' x2='126' y2='72' stroke='%23c4b5fd' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M110 72 Q118 80 126 72' fill='none' stroke='%23c4b5fd' stroke-width='2.5'/%3E%3Ctext x='90' y='168' font-size='13' text-anchor='middle' font-family='sans-serif' fill='rgba(255,255,255,0.35)'%3EUnit%26eacute%3Bs 5-6%3C/text%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --bg:      #1a0d2e;
+      --surface: #221040;
+      --card:    #2d1557;
+      --accent1: #a78bfa;
+      --accent2: #c4b5fd;
+      --correct: #22c55e;
+      --wrong:   #f87171;
+      --text:    #faf5ff;
+      --muted:   #9d7fe8;
+      --border:  #3d2070;
+      --radius:  14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    body { display: flex; flex-direction: column; min-height: 100dvh; }
+
+    /* ── COVER ── */
+    .cover {
+      position: fixed; inset: 0; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 32px 28px 48px;
+      text-align: center; z-index: 200; overflow-y: auto;
+    }
+    .cover.hidden { display: none; }
+    .cover-badge {
+      width: 110px; height: 110px; border-radius: 26px;
+      background: var(--card); border: 2px solid var(--border);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; margin-bottom: 6px; gap: 2px;
+    }
+    .cover-badge-code { font-size: 32px; font-weight: 900; color: var(--accent2); line-height: 1; }
+    .cover-badge-sub  { font-size: 10px; color: var(--muted); font-weight: 600; }
+    .cover-byline { font-size: 11px; color: var(--muted); font-style: italic; margin-bottom: 18px; letter-spacing: 0.3px; }
+    .cover-title  { font-size: 26px; font-weight: 900; color: var(--text); margin-bottom: 5px; }
+    .cover-dossier { font-size: 12px; color: var(--accent1); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; }
+    .cover-topics { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; width: 100%; max-width: 360px; margin-bottom: 24px; text-align: left; }
+    .cover-topics-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 10px; }
+    .cover-topic-item { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; line-height: 1.45; }
+    .cover-topic-item:last-child { border-bottom: none; }
+    .cover-topic-unit { background: var(--card); color: var(--accent2); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 10px; white-space: nowrap; margin-top: 2px; flex-shrink: 0; }
+    .cover-topic-text { color: var(--text); }
+    .cover-topic-text em { color: var(--muted); font-style: normal; font-size: 11.5px; }
+    .cover-stats { display: flex; gap: 12px; margin-bottom: 28px; }
+    .cover-stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; text-align: center; }
+    .cover-stat-num { font-size: 22px; font-weight: 900; color: var(--accent1); }
+    .cover-stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .btn-commencer { width: 100%; max-width: 360px; background: linear-gradient(135deg, var(--accent1), #7c3aed); color: #f5f3ff; border: none; padding: 18px; border-radius: var(--radius); font-size: 18px; font-weight: 800; cursor: pointer; }
+    .btn-commencer:active { opacity: 0.85; }
+
+    /* ── HEADER ── */
+    .header { background: var(--surface); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); flex-shrink: 0; position: sticky; top: 0; z-index: 50; }
+    .header-left { display: flex; flex-direction: column; gap: 2px; }
+    .header-title { font-size: 17px; font-weight: 800; color: var(--accent2); }
+    .header-sub   { font-size: 11px; color: var(--muted); }
+    .header-btns  { display: flex; gap: 8px; }
+    .btn-cover { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+    .btn-cover:active { opacity: 0.75; }
+    .btn-restart { background: var(--card); border: 1px solid var(--border); color: var(--accent1); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-restart:active { opacity: 0.75; }
+
+    /* ── TABS ── */
+    .tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .tab-btn { flex: 1; padding: 11px 8px; background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { color: var(--accent1); border-bottom-color: var(--accent1); }
+    .tab-pane { display: none; flex: 1; overflow-y: auto; flex-direction: column; }
+    .tab-pane.active { display: flex; }
+
+    /* ── QUIZ ── */
+    .quiz-wrap { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .progress-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .progress-track { background: var(--card); border-radius: 4px; height: 6px; overflow: hidden; margin-bottom: 18px; }
+    .progress-fill { background: linear-gradient(90deg, var(--accent1), var(--accent2)); height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+    .topic-tag { display: inline-block; background: var(--card); border: 1px solid var(--border); color: var(--accent2); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+    .question-text { font-size: 20px; font-weight: 700; line-height: 1.4; margin-bottom: 7px; }
+    .question-tr   { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 22px; }
+    .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .opt-btn { background: var(--card); border: 2px solid var(--border); color: var(--text); padding: 15px 18px; border-radius: var(--radius); font-size: 17px; font-weight: 600; text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; width: 100%; }
+    .opt-btn:not(:disabled):active { transform: scale(0.98); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { background: rgba(34,197,94,0.18); border-color: var(--correct); color: var(--correct); }
+    .opt-btn.wrong   { background: rgba(248,113,113,0.18); border-color: var(--wrong); color: var(--wrong); }
+    .opt-btn .key-hint { display: inline-block; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13); border-radius: 4px; padding: 1px 6px; font-size: 11px; margin-right: 8px; color: var(--muted); font-weight: 700; }
+    .feedback { display: none; border-radius: var(--radius); padding: 13px 15px; margin-bottom: 14px; }
+    .feedback.correct { background: rgba(34,197,94,0.13); border: 1px solid var(--correct); }
+    .feedback.wrong   { background: rgba(248,113,113,0.13); border: 1px solid var(--wrong); }
+    .fb-head { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+    .feedback.correct .fb-head { color: var(--correct); }
+    .feedback.wrong   .fb-head { color: var(--wrong); }
+    .fb-body { font-size: 13px; line-height: 1.65; color: var(--text); opacity: 0.88; white-space: pre-wrap; }
+    .btn-next { display: none; width: 100%; background: var(--accent1); color: #f5f3ff; border: none; padding: 15px; border-radius: var(--radius); font-size: 16px; font-weight: 700; cursor: pointer; margin-top: auto; }
+    .btn-next:active { opacity: 0.85; }
+
+    /* ── SCORE ── */
+    .score-screen { display: none; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; text-align: center; flex: 1; }
+    .score-ring { width: 148px; height: 148px; border-radius: 50%; border: 5px solid var(--accent2); display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .score-num { font-size: 52px; font-weight: 900; color: var(--accent2); line-height: 1; }
+    .score-den { font-size: 15px; color: var(--muted); margin-top: 2px; }
+    .score-pct { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    .score-msg { font-size: 15px; color: var(--muted); margin-bottom: 28px; line-height: 1.5; }
+    .score-actions { display: flex; gap: 12px; width: 100%; max-width: 320px; }
+    .btn-score-cover { flex: 1; background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 14px; border-radius: var(--radius); font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn-new-session { flex: 2; background: var(--accent2); color: var(--bg); border: none; padding: 14px; border-radius: var(--radius); font-size: 15px; font-weight: 800; cursor: pointer; }
+    .btn-new-session:active, .btn-score-cover:active { opacity: 0.85; }
+
+    /* ── GRAMMAR ── */
+    .grammar-wrap { padding: 16px 16px 40px; }
+    .g-section { margin-bottom: 28px; }
+    .g-title { font-size: 17px; font-weight: 800; color: var(--accent2); padding-bottom: 7px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+    .g-subtitle { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 12px; }
+    .g-rule { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 9px; font-size: 13px; line-height: 1.65; }
+    .g-rule strong { color: var(--accent1); }
+    .g-rule em { color: var(--accent2); font-style: normal; font-weight: 600; }
+    .g-rule .ex { color: var(--muted); font-style: italic; font-size: 12px; display: block; margin-top: 4px; }
+    .g-alert { background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.35); border-radius: 10px; padding: 10px 13px; font-size: 13px; margin-top: 8px; color: var(--text); line-height: 1.5; }
+    .g-alert::before { content: "\26A0\FE0F  "; }
+    table.conj { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; }
+    table.conj th { background: var(--surface); color: var(--accent1); padding: 7px 10px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    table.conj td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.conj tr:last-child td { border-bottom: none; }
+    table.conj td:first-child { color: var(--muted); width: 22%; }
+    table.conj td.f { font-weight: 700; color: var(--accent2); }
+    table.conj td.e { color: var(--muted); font-style: italic; font-size: 12px; }
+    .kbd-hint { display: inline-block; background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.25); border-radius: 6px; padding: 6px 12px; font-size: 11.5px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<!-- ── COVER ── -->
+<div id="cover" class="cover">
+  <div class="cover-badge">
+    <svg width="60" height="52" viewBox="0 0 60 52">
+      <!-- immeuble -->
+      <rect x="4" y="14" width="28" height="34" rx="2" fill="none" stroke="#a78bfa" stroke-width="1.8"/>
+      <rect x="8" y="18" width="6" height="6" rx="1" fill="#a78bfa" opacity=".5"/>
+      <rect x="18" y="18" width="6" height="6" rx="1" fill="#a78bfa" opacity=".5"/>
+      <rect x="8" y="28" width="6" height="6" rx="1" fill="#a78bfa" opacity=".5"/>
+      <rect x="18" y="28" width="6" height="6" rx="1" fill="#a78bfa" opacity=".5"/>
+      <rect x="14" y="36" width="8" height="12" rx="1" fill="#a78bfa" opacity=".35"/>
+      <!-- fourchette -->
+      <line x1="46" y1="6" x2="46" y2="46" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="6" x2="40" y2="20" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="52" y1="6" x2="52" y2="20" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M40 20 Q46 26 52 20" fill="none" stroke="#c4b5fd" stroke-width="1.8"/>
+    </svg>
+    <div class="cover-badge-code">D2-A</div>
+    <div class="cover-badge-sub">Dossier 2</div>
+  </div>
+  <div class="cover-byline">App de Paco Tovar</div>
+
+  <div class="cover-title">Unit&eacute;s 5 &amp; 6</div>
+  <div class="cover-dossier">Objectif Diplomatie &middot; A1/A2</div>
+
+  <div class="cover-topics">
+    <div class="cover-topics-title">Grammaire couverte</div>
+    <div class="cover-topic-item">
+      <span class="cover-topic-unit">U5</span>
+      <span class="cover-topic-text">Futur simple<br><em>je partirai &middot; il sera &middot; nous aurons&hellip;</em></span>
+    </div>
+    <div class="cover-topic-item">
+      <span class="cover-topic-unit">U5</span>
+      <span class="cover-topic-text">Adjectifs d&eacute;monstratifs<br><em>ce &middot; cet &middot; cette &middot; ces</em></span>
+    </div>
+    <div class="cover-topic-item">
+      <span class="cover-topic-unit">U5</span>
+      <span class="cover-topic-text">Verbes prendre &amp; descendre<br><em>je prends &middot; ils prennent &middot; il descend</em></span>
+    </div>
+    <div class="cover-topic-item">
+      <span class="cover-topic-unit">U5</span>
+      <span class="cover-topic-text">Lieu &amp; il y a<br><em>&agrave; droite &middot; en face de &middot; il y a un h&ocirc;tel</em></span>
+    </div>
+    <div class="cover-topic-item">
+      <span class="cover-topic-unit">U6</span>
+      <span class="cover-topic-text">Articles partitifs<br><em>du pain &middot; de la viande &middot; de l&rsquo;eau &middot; des fruits</em></span>
+    </div>
+    <div class="cover-topic-item">
+      <span class="cover-topic-unit">U6</span>
+      <span class="cover-topic-text">Pronoms toniques &amp; pronom EN<br><em>moi &middot; toi &middot; lui &middot; j&rsquo;en veux deux</em></span>
+    </div>
+    <div class="cover-topic-item">
+      <span class="cover-topic-unit">U6</span>
+      <span class="cover-topic-text">Boire &amp; servir &middot; Imparfait<br><em>je buvais &middot; il servait &middot; nous allions</em></span>
+    </div>
+  </div>
+
+  <div class="cover-stats">
+    <div class="cover-stat"><div class="cover-stat-num">80</div><div class="cover-stat-lbl">questions</div></div>
+    <div class="cover-stat"><div class="cover-stat-num">10</div><div class="cover-stat-lbl">par session</div></div>
+    <div class="cover-stat"><div class="cover-stat-num">&infin;</div><div class="cover-stat-lbl">al&eacute;atoires</div></div>
+  </div>
+
+  <button class="btn-commencer" onclick="commencer()">Commencer &rarr;</button>
+</div>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-title">D2-A &middot; Unit&eacute;s 5 &amp; 6</div>
+    <div class="header-sub">Objectif Diplomatie &mdash; Dossier 2</div>
+  </div>
+  <div class="header-btns">
+    <button class="btn-cover" onclick="goToCover()" title="Retour &agrave; la portada">&#8962;</button>
+    <button class="btn-restart" onclick="restart()">&larr; Recommencer</button>
+  </div>
+</header>
+
+<!-- ── TABS ── -->
+<nav class="tabs">
+  <button class="tab-btn active" id="tab-btn-quiz"    onclick="switchTab('quiz')">&#128221; Exercices</button>
+  <button class="tab-btn"        id="tab-btn-grammar" onclick="switchTab('grammar')">&#128214; Grammaire</button>
+</nav>
+
+<!-- ── QUIZ TAB ── -->
+<div id="pane-quiz" class="tab-pane active">
+  <div id="score-screen" class="score-screen">
+    <div class="score-ring">
+      <div class="score-num" id="sc-num">0</div>
+      <div class="score-den">/ 10</div>
+    </div>
+    <div class="score-pct" id="sc-pct"></div>
+    <div class="score-msg" id="sc-msg"></div>
+    <div class="score-actions">
+      <button class="btn-score-cover" onclick="goToCover()">&#8962; Portada</button>
+      <button class="btn-new-session" onclick="restart()">&larr; Nouvelle session</button>
+    </div>
+  </div>
+
+  <div id="quiz-screen" class="quiz-wrap">
+    <div>
+      <div class="progress-row">
+        <span id="prog-text">Question 1 / 10</span>
+        <span id="score-live">Score : 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="topic-tag" id="topic-tag">&mdash;</div>
+    <div class="question-text" id="q-text"></div>
+    <div class="question-tr"   id="q-tr"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback">
+      <div class="fb-head" id="fb-head"></div>
+      <div class="fb-body" id="fb-body"></div>
+    </div>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()"></button>
+  </div>
+</div>
+
+<!-- ── GRAMMAR TAB ── -->
+<div id="pane-grammar" class="tab-pane">
+  <div class="grammar-wrap">
+
+    <!-- 1. FUTUR SIMPLE -->
+    <div class="g-section">
+      <div class="g-title">1. Le futur simple &nbsp;<span style="font-weight:400;font-size:13px;color:var(--muted)">(el futuro simple)</span></div>
+      <div class="g-subtitle">Actions futures · pr&eacute;visions · promesses</div>
+      <div class="g-rule">
+        <strong>Formation r&eacute;guli&egrave;re</strong> &mdash; infinitif + terminaisons :<br>
+        <em>-ai &middot; -as &middot; -a &middot; -ons &middot; -ez &middot; -ont</em>
+        <span class="ex">parler &rarr; je parler<em>ai</em> &middot; finir &rarr; il finir<em>a</em> &middot; r&eacute;pondre &rarr; r&eacute;pondr<em>ons</em> (enlever -e)</span>
+      </div>
+      <div class="g-rule">
+        <strong>Radicaux irr&eacute;guliers</strong> (radical &ne; infinitif) :
+        <table class="conj" style="margin-top:8px">
+          <tr><th>Verbe</th><th>Radical futur</th><th>Exemple</th></tr>
+          <tr><td>&ecirc;tre</td><td class="f">ser-</td><td class="e">je serai</td></tr>
+          <tr><td>avoir</td><td class="f">aur-</td><td class="e">tu auras</td></tr>
+          <tr><td>aller</td><td class="f">ir-</td><td class="e">il ira</td></tr>
+          <tr><td>faire</td><td class="f">fer-</td><td class="e">nous ferons</td></tr>
+          <tr><td>pouvoir</td><td class="f">pourr-</td><td class="e">vous pourrez</td></tr>
+          <tr><td>vouloir</td><td class="f">voudr-</td><td class="e">ils voudront</td></tr>
+          <tr><td>venir</td><td class="f">viendr-</td><td class="e">je viendrai</td></tr>
+          <tr><td>envoyer</td><td class="f">enverr-</td><td class="e">j&rsquo;enverrai</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. DEMONSTRATIFS -->
+    <div class="g-section">
+      <div class="g-title">2. Adjectifs d&eacute;monstratifs &nbsp;<span style="font-weight:400;font-size:13px;color:var(--muted)">(adjetivos demostrativos)</span></div>
+      <div class="g-rule">
+        <strong>Tableau complet</strong>
+        <table class="conj" style="margin-top:8px">
+          <tr><th>Genre / Nombre</th><th>Forme</th><th>Exemple</th></tr>
+          <tr><td>Masc. sing. + consonne</td><td class="f">CE</td><td class="e">ce bureau &middot; ce train</td></tr>
+          <tr><td>Masc. sing. + voyelle/H</td><td class="f">CET</td><td class="e">cet avion &middot; cet h&ocirc;tel</td></tr>
+          <tr><td>F&eacute;m. sing.</td><td class="f">CETTE</td><td class="e">cette r&eacute;union &middot; cette id&eacute;e</td></tr>
+          <tr><td>Pluriel (tous genres)</td><td class="f">CES</td><td class="e">ces documents &middot; ces villes</td></tr>
+        </table>
+      </div>
+      <div class="g-alert">CET s&rsquo;utilise UNIQUEMENT devant un nom masculin singulier commen&ccedil;ant par voyelle ou H muet. Au f&eacute;minin, m&ecirc;me devant voyelle, c&rsquo;est toujours CETTE : cette ambassade.</div>
+    </div>
+
+    <!-- 3. PRENDRE / DESCENDRE -->
+    <div class="g-section">
+      <div class="g-title">3. Prendre &amp; descendre &nbsp;<span style="font-weight:400;font-size:13px;color:var(--muted)">(tomar / bajar)</span></div>
+      <table class="conj">
+        <tr><th>Pronom</th><th>PRENDRE</th><th>DESCENDRE</th></tr>
+        <tr><td>je</td><td class="f">prends</td><td class="f">descends</td></tr>
+        <tr><td>tu</td><td class="f">prends</td><td class="f">descends</td></tr>
+        <tr><td>il/elle</td><td class="f">prend</td><td class="f">descend</td></tr>
+        <tr><td>nous</td><td class="f">prenons</td><td class="f">descendons</td></tr>
+        <tr><td>vous</td><td class="f">prenez</td><td class="f">descendez</td></tr>
+        <tr><td>ils/elles</td><td class="f">prennent</td><td class="f">descendent</td></tr>
+      </table>
+      <div class="g-alert">Double N seulement &agrave; ils/elles : ils <em>prennent</em> (2N) &ne; nous <em>prenons</em> (1N). Verbes en -dre : pas de -t &agrave; il/elle : il <em>descend</em> (pas descendt).</div>
+    </div>
+
+    <!-- 4. LIEU + IL Y A -->
+    <div class="g-section">
+      <div class="g-title">4. Lieu &amp; il y a &nbsp;<span style="font-weight:400;font-size:13px;color:var(--muted)">(lugar y hay)</span></div>
+      <div class="g-rule">
+        <strong>IL Y A</strong> = hay (existence) &middot; <strong>IL N&rsquo;Y A PAS DE</strong> = no hay<br>
+        <span class="ex">Il y a un h&ocirc;tel. &rarr; Il n&rsquo;y a pas d&rsquo;h&ocirc;tel. / Il y a des restaurants.</span>
+      </div>
+      <div class="g-rule">
+        <strong>Pr&eacute;positions de lieu</strong><br>
+        <em>&agrave; droite</em> (derecha) &middot; <em>&agrave; gauche</em> (izquierda) &middot; <em>&agrave; c&ocirc;t&eacute; de</em> (al lado)<br>
+        <em>en face de</em> (enfrente) &middot; <em>devant</em> (delante) &middot; <em>derri&egrave;re</em> (detr&aacute;s)<br>
+        <em>pr&egrave;s de</em> (cerca) &middot; <em>loin de</em> (lejos) &middot; <em>entre</em> (entre)<br>
+        <em>au coin de</em> (en la esquina) &middot; <em>au bout de</em> (al final)
+      </div>
+      <div class="g-rule">
+        <strong>Donner des directions</strong> (imp&eacute;ratif vous) :<br>
+        <span class="ex">Allez tout droit &middot; Tournez &agrave; gauche/droite &middot; Prenez la rue&hellip; &middot; Continuez jusqu&rsquo;au bout de la rue</span>
+      </div>
+    </div>
+
+    <!-- 5. ARTICLES PARTITIFS -->
+    <div class="g-section">
+      <div class="g-title">5. Articles partitifs &nbsp;<span style="font-weight:400;font-size:13px;color:var(--muted)">(art&iacute;culos partitivos)</span></div>
+      <div class="g-subtitle">Quantit&eacute; ind&eacute;termin&eacute;e d&rsquo;une mati&egrave;re ou substance</div>
+      <table class="conj">
+        <tr><th>Contexte</th><th>Article</th><th>Exemple</th></tr>
+        <tr><td>Masc. sing.</td><td class="f">DU</td><td class="e">du pain &middot; du caf&eacute; &middot; du lait</td></tr>
+        <tr><td>F&eacute;m. sing.</td><td class="f">DE LA</td><td class="e">de la salade &middot; de la viande</td></tr>
+        <tr><td>Sing. + voyelle</td><td class="f">DE L&rsquo;</td><td class="e">de l&rsquo;eau &middot; de l&rsquo;huile</td></tr>
+        <tr><td>Pluriel</td><td class="f">DES</td><td class="e">des fruits &middot; des l&eacute;gumes</td></tr>
+        <tr><td>N&eacute;gatif</td><td class="f">DE / D&rsquo;</td><td class="e">pas de pain &middot; pas d&rsquo;eau</td></tr>
+      </table>
+    </div>
+
+    <!-- 6. PRONOMS TONIQUES -->
+    <div class="g-section">
+      <div class="g-title">6. Pronoms toniques &nbsp;<span style="font-weight:400;font-size:13px;color:var(--muted)">(pronombres t&oacute;nicos)</span></div>
+      <table class="conj">
+        <tr><th>Pronom sujet</th><th>Pronom tonique</th></tr>
+        <tr><td>je</td><td class="f">MOI</td></tr>
+        <tr><td>tu</td><td class="f">TOI</td></tr>
+        <tr><td>il</td><td class="f">LUI</td></tr>
+        <tr><td>elle</td><td class="f">ELLE</td></tr>
+        <tr><td>nous</td><td class="f">NOUS</td></tr>
+        <tr><td>vous</td><td class="f">VOUS</td></tr>
+        <tr><td>ils</td><td class="f">EUX</td></tr>
+        <tr><td>elles</td><td class="f">ELLES</td></tr>
+      </table>
+      <div class="g-rule">
+        <strong>Usages</strong><br>
+        Apr&egrave;s pr&eacute;position : <span class="ex">avec moi &middot; pour toi &middot; chez lui &middot; sans elle</span>
+        Apr&egrave;s c&rsquo;est : <span class="ex">C&rsquo;est moi ! &middot; C&rsquo;est lui le directeur.</span>
+        Insistance : <span class="ex">Moi, je travaille. Lui, il arrive en retard.</span>
+        Comparaison : <span class="ex">Il est plus grand que moi. Tu travailles autant que lui.</span>
+      </div>
+    </div>
+
+    <!-- 7. PRONOM EN -->
+    <div class="g-section">
+      <div class="g-title">7. Le pronom EN &nbsp;<span style="font-weight:400;font-size:13px;color:var(--muted)">(el pronombre EN)</span></div>
+      <div class="g-rule">
+        <strong>EN remplace</strong> DU / DE LA / DE L&rsquo; / DES + nom :<br>
+        <span class="ex">Il mange du pain &rarr; Il <em>en</em> mange.</span>
+        <span class="ex">Elle boit de l&rsquo;eau &rarr; Elle <em>en</em> boit.</span>
+      </div>
+      <div class="g-rule">
+        <strong>EN + quantit&eacute;</strong> :<br>
+        <span class="ex">Tu veux des croissants ? &mdash; J&rsquo;<em>en</em> veux deux.</span>
+        <span class="ex">Il a des enfants ? &mdash; Il <em>en</em> a trois.</span>
+      </div>
+      <div class="g-rule">
+        <strong>EN avec expressions verbales en DE</strong> :<br>
+        <span class="ex">avoir besoin de &rarr; <em>en</em> avoir besoin &middot; parler de &rarr; <em>en</em> parler</span>
+      </div>
+      <div class="g-alert">Position : EN se place AVANT le verbe (ou avant l&rsquo;infinitif au futur proche) : Je vais <em>en</em> prendre.</div>
+    </div>
+
+    <!-- 8. BOIRE / SERVIR -->
+    <div class="g-section">
+      <div class="g-title">8. Boire &amp; servir &nbsp;<span style="font-weight:400;font-size:13px;color:var(--muted)">(beber / servir)</span></div>
+      <table class="conj">
+        <tr><th>Pronom</th><th>BOIRE</th><th>SERVIR</th></tr>
+        <tr><td>je</td><td class="f">bois</td><td class="f">sers</td></tr>
+        <tr><td>tu</td><td class="f">bois</td><td class="f">sers</td></tr>
+        <tr><td>il/elle</td><td class="f">boit</td><td class="f">sert</td></tr>
+        <tr><td>nous</td><td class="f">buvons</td><td class="f">servons</td></tr>
+        <tr><td>vous</td><td class="f">buvez</td><td class="f">servez</td></tr>
+        <tr><td>ils/elles</td><td class="f">boivent</td><td class="f">servent</td></tr>
+      </table>
+      <div class="g-alert">BOIRE a 3 radicaux : BOI- (sing.) &middot; BUV- (nous/vous) &middot; BOIV- (ils). Ne pas &eacute;crire &laquo;buvait&raquo; au pr&eacute;sent !</div>
+    </div>
+
+    <!-- 9. IMPARFAIT -->
+    <div class="g-section">
+      <div class="g-title">9. L&rsquo;imparfait &nbsp;<span style="font-weight:400;font-size:13px;color:var(--muted)">(el imperfecto)</span></div>
+      <div class="g-subtitle">Habitude pass&eacute;e &middot; description &middot; &eacute;tat dans le pass&eacute;</div>
+      <div class="g-rule">
+        <strong>Formation</strong> &mdash; radical &laquo;nous&raquo; pr&eacute;sent + terminaisons :<br>
+        <em>-ais &middot; -ais &middot; -ait &middot; -ions &middot; -iez &middot; -aient</em>
+        <span class="ex">parler &rarr; nous parlons &rarr; parl- &rarr; je parlais &middot; tu parlais &middot; il parlait&hellip;</span>
+        <span class="ex">boire &rarr; nous buvons &rarr; buv- &rarr; je buvais &middot; il buvait</span>
+      </div>
+      <div class="g-rule">
+        <strong>ÊTRE &agrave; l&rsquo;imparfait</strong> (radical irr&eacute;gulier &Eacute;T-) :<br>
+        <em>j&rsquo;&eacute;tais &middot; tu &eacute;tais &middot; il &eacute;tait &middot; nous &eacute;tions &middot; vous &eacute;tiez &middot; ils &eacute;taient</em>
+      </div>
+    </div>
+
+    <div class="kbd-hint">
+      &#9000; <strong>Raccourcis :</strong> <strong>1 &middot; 2 &middot; 3 &middot; 4</strong> pour r&eacute;pondre &middot; <strong>Entr&eacute;e / Espace</strong> pour la question suivante &middot; <strong>&#8962;</strong> pour revenir &agrave; la portada.
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+
+const BANK = [
+
+  // ── FUTUR SIMPLE (12) ─────────────────────────────────────────
+  { topic:"Futur simple", q:"Complétez : « Je ___ en France l'année prochaine. » (aller)", tr:"Completa: «Yo ___ a Francia el año próximo.» (ir)",
+    opts:["vais","irai","irais","aller"], ans:1,
+    xp:"ALLER au futur simple :\nALLER est IRRÉGULIER – radical = IR-\nje IRAI · tu iras · il/elle ira\nnous irons · vous irez · ils/elles iront\nTerminaisons du futur (toujours les mêmes) :\n-AI · -AS · -A · -ONS · -EZ · -ONT\n/ ALLER al futuro simple:\nIRREGULAR – radical = IR-\nje IRAI · tu iras · il ira\nnos. irons · vos. irez · ils iront" },
+
+  { topic:"Futur simple", q:"Complétez : « Il ___ un rapport demain. » (écrire)", tr:"Completa: «Él ___ un informe mañana.» (escribir)",
+    opts:["écrira","écriras","écrivra","écrire"], ans:0,
+    xp:"ÉCRIRE au futur simple :\nRègle verbes en -RE : enlever le -e final + terminaisons\nécrire → écrir- → il/elle ÉCRIRA\nje écrirai · tu écriras · il/elle ÉCRIRA\nnous écrirons · vous écrirez · ils/elles écriront\n/ ÉCRIRE al futuro:\nécrire → écrir- (quitar -e final)\nil/elle ÉCRIRA · Terminaciones: -ai/-as/-a/-ons/-ez/-ont" },
+
+  { topic:"Futur simple", q:"Complétez : « Nous ___ à Bruxelles l'an prochain. » (habiter)", tr:"Completa: «Nosotros ___ en Bruselas el año próximo.» (habitar)",
+    opts:["habitons","habiterons","habitiez","habitera"], ans:1,
+    xp:"HABITER au futur simple :\nRègle verbe régulier : infinitif + terminaisons du futur\nHABITER + terminaisons :\nje habiterai · tu habiteras · il/elle habitera\nnous HABITERONS · vous habiterez · ils/elles habiteront\nTerminaisons : -ai · -as · -a · -ONS · -ez · -ont\n/ HABITER al futuro:\nVerbo regular → infinitivo + terminaciones\nnous HABITERONS" },
+
+  { topic:"Futur simple", q:"Complétez : « Tu ___ cet email ? » (envoyer)", tr:"Completa: «¿Tú ___ este correo?» (enviar)",
+    opts:["envoies","enverras","envoyeras","envoiras"], ans:1,
+    xp:"ENVOYER au futur simple :\nENVOYER est IRRÉGULIER – radical = ENVERR-\nje enverrai · tu ENVERRAS · il/elle enverra\nnous enverrons · vous enverrez · ils/elles enverront\nAutres irréguliers :\n• voir → VERR- · pouvoir → POURR- · vouloir → VOUDR-\n/ ENVOYER al futuro:\nIRREGULAR – radical = ENVERR-\ntu ENVERRAS · Otros: voir→verr- · pouvoir→pourr-" },
+
+  { topic:"Futur simple", q:"Choisissez le futur de « être » pour «vous»", tr:"Elige el futuro de «être» para «ustedes»",
+    opts:["vous êtes","vous étiez","vous serez","vous seriez"], ans:2,
+    xp:"ÊTRE au futur simple :\nÊTRE est IRRÉGULIER – radical = SER-\nje serai · tu seras · il/elle sera\nnous serons · vous SEREZ · ils/elles seront\nAutres irréguliers importants :\n• AVOIR → aur- : j'aurai\n• ALLER → ir- : j'irai\n• FAIRE → fer- : je ferai\n• POUVOIR → pourr- : je pourrai\n/ ÊTRE al futuro:\nÊTRE: IRREGULAR – radical = SER-\nvous SEREZ · avoir=aur- · aller=ir- · faire=fer-" },
+
+  { topic:"Futur simple", q:"Complétez : « Ils ___ contents de vous voir. » (être)", tr:"Completa: «Ellos ___ contentos de verlos.» (ser/estar)",
+    opts:["sont","seront","seraient","étaient"], ans:1,
+    xp:"ÊTRE au futur simple :\nÊTRE – radical SER- :\nje serai · tu seras · il/elle sera\nnous serons · vous serez · ils/elles SERONT\n→ «ils» → SERONT\nExemples : Demain il sera présent. · Nous serons en réunion.\n/ ÊTRE al futuro:\nils/elles SERONT\nEjemplos: demain il sera · nous serons prêts · ils seront là" },
+
+  { topic:"Futur simple", q:"Complétez : « Elle ___ venir. » (pouvoir)", tr:"Completa: «Ella ___ venir.» (poder)",
+    opts:["peut","pourra","pouvait","peutrait"], ans:1,
+    xp:"POUVOIR au futur simple :\nPOUVOIR est IRRÉGULIER – radical = POURR-\nje pourrai · tu pourras · il/elle POURRA\nnous pourrons · vous pourrez · ils/elles pourront\nAutres irréguliers :\n• VOULOIR → voudr- : je voudrai\n• DEVOIR → devr- : je devrai\n• VENIR → viendr- : je viendrai\n/ POUVOIR al futuro:\nIRREGULAR – radical = POURR-\nil/elle POURRA · vouloir=voudr- · venir=viendr-" },
+
+  { topic:"Futur simple", q:"Complétez : « Nous ___ nos décisions la semaine prochaine. » (prendre)", tr:"Completa: «Nosotros ___ nuestras decisiones la semana próxima.» (tomar)",
+    opts:["prenons","prendrons","prendions","prenions"], ans:1,
+    xp:"PRENDRE au futur simple :\nRègle verbes en -RE : enlever -e final + terminaisons\nPRENDRE → PRENDR- :\nje prendrai · tu prendras · il/elle prendra\nnous PRENDRONS · vous prendrez · ils/elles prendront\n/ PRENDRE al futuro:\nPRENDRE → PRENDR- (quitar -e final)\nnous PRENDRONS · ils prendront" },
+
+  { topic:"Futur simple", q:"Complétez : « Vous ___ faire une excursion. » (pouvoir)", tr:"Completa: «Ustedes ___ hacer una excursión.» (poder)",
+    opts:["pouvez","pourrez","pouviez","pourriez"], ans:1,
+    xp:"POUVOIR au futur simple :\nPOUVOIR – radical POURR- :\nje pourrai · tu pourras · il/elle pourra\nnous pourrons · vous POURREZ · ils/elles pourront\nDistinguer : vous pouvez (présent) · vous POURREZ (futur) · vous pourriez (conditionnel)\n/ POUVOIR al futuro:\nvous POURREZ (futuro) ≠ vous pouvez (presente)\nPOURR- + terminaciones del futuro" },
+
+  { topic:"Futur simple", q:"Transformez au futur : « Je fais un rapport. »", tr:"Transforma al futuro: «Yo hago un informe.»",
+    opts:["Je ferai un rapport.","Je faurai un rapport.","Je faisrai un rapport.","Je farai un rapport."], ans:0,
+    xp:"FAIRE au futur simple :\nFAIRE est IRRÉGULIER – radical = FER-\nje FERAI · tu feras · il/elle fera\nnous ferons · vous ferez · ils/elles feront\n→ je fais (présent) → je FERAI (futur)\nNe pas confondre : «fairai» et «faurai» n'existent pas !\n/ FAIRE al futuro:\nFAIRE: IRREGULAR – radical = FER-\nje FERAI (no «fairai» ni «faurai»)" },
+
+  { topic:"Futur simple", q:"Complétez : « Je te ___ demain. » (appeler)", tr:"Completa: «Yo te ___ mañana.» (llamar)",
+    opts:["appelle","appellerai","appelais","appellera"], ans:1,
+    xp:"APPELER au futur simple :\nAPPELER – double L au futur : radical APPELLER-\nje APPELLERAI · tu appelleras · il/elle appellera\nnous appellerons · vous appellerez · ils/elles appelleront\nComparer : j'appelle (présent, double L) / j'appellerai (futur, double L aussi)\n/ APPELER al futuro:\nAPPELLER- (doble L en el radical)\nje APPELLERAI · tu appelleras" },
+
+  { topic:"Futur simple", q:"Complétez : « La réunion ___ lieu à 14h. » (avoir)", tr:"Completa: «La reunión ___ lugar a las 14h.» (tener)",
+    opts:["a","aura","avait","aurait"], ans:1,
+    xp:"AVOIR au futur simple :\nAVOIR est IRRÉGULIER – radical = AUR-\nj'aurai · tu auras · il/elle AURA\nnous aurons · vous aurez · ils/elles auront\nExpression : AVOIR LIEU = tener lugar\n• La réunion a lieu (présent) → La réunion AURA lieu (futur)\n/ AVOIR al futuro:\nIRREGULAR – radical = AUR-\nil/elle AURA · avoir lieu = tener lugar → la réunion AURA lieu" },
+
+  // ── ADJECTIFS DÉMONSTRATIFS (10) ──────────────────────────────
+  { topic:"Démonstratifs", q:"Complétez : « ___ livre est intéressant. » (livre = masc.)", tr:"Completa: «___ libro es interesante.» (livre = masc.)",
+    opts:["Cette","Ces","Ce","Cet"], ans:2,
+    xp:"Adjectifs démonstratifs – tableau complet :\n• CE + masc. sing. + CONSONNE : CE livre · CE bureau\n• CET + masc. sing. + VOYELLE/H muet : CET homme · CET avion\n• CETTE + fém. sing. : CETTE réunion · CETTE ville\n• CES + pluriel : CES livres · CES réunions\n→ «livre» masc. sing., commence par «l» (consonne) → CE livre\n/ Adjetivos demostrativos:\nCE+masc.cons · CET+masc.vocal · CETTE+fem. · CES+plural" },
+
+  { topic:"Démonstratifs", q:"Complétez : « ___ hôtel est cher. » (hôtel = masc. + H)", tr:"Completa: «___ hotel es caro.» (hôtel = masc. + H)",
+    opts:["Ce","Cette","Cet","Ces"], ans:2,
+    xp:"Adjectifs démonstratifs – CET devant H muet :\n• CET + masc. sing. commençant par VOYELLE ou H MUET :\n  → CET hôtel · CET avion · CET ambassadeur\n• CE + masc. + consonne : CE bureau · CE livre\n→ «hôtel» masc. sing., H muet → CET hôtel\n/ Adjetivos demostrativos:\nCET + masc. vocal o H muda: cet hôtel · cet avion\nCE + masc. consonante: ce bureau" },
+
+  { topic:"Démonstratifs", q:"Complétez : « ___ réunion est importante. » (réunion = fém.)", tr:"Completa: «___ reunión es importante.» (réunion = fem.)",
+    opts:["Ce","Cet","Cette","Ces"], ans:2,
+    xp:"Adjectifs démonstratifs – CETTE pour le féminin singulier :\n• CETTE + fém. sing. (consonne OU voyelle, pas d'exception !)\n  → CETTE réunion · CETTE ambassade · CETTE idée\nNote : au féminin, pas de CET – toujours CETTE\nComparer : CE bureau · CET avion · CETTE réunion\n/ Adjetivos demostrativos:\nCETTE + fem. sing. (consonante O vocal, sin excepción)\nCETTE réunion · CETTE ambassade · CETTE idée" },
+
+  { topic:"Démonstratifs", q:"Complétez : « ___ documents sont confidentiels. » (pluriel)", tr:"Completa: «___ documentos son confidenciales.» (plural)",
+    opts:["Ce","Cet","Cette","Ces"], ans:3,
+    xp:"Adjectifs démonstratifs – CES pour le pluriel :\n• CES + pluriel (masc. OU fém., invariable) :\n  → CES documents (masc. plur.) · CES réunions (fém. plur.)\nRègle : CES s'utilise pour TOUS les pluriels\n/ Adjetivos demostrativos:\nCES + plural (masc. O fem.):\nCES documents · CES réunions · CES idées" },
+
+  { topic:"Démonstratifs", q:"Lequel utilise-t-on devant « avion » (masc., commence par voyelle) ?", tr:"¿Cuál se usa ante «avion» (masc., empieza por vocal)?",
+    opts:["Ce avion","Cet avion","Cette avion","Ces avion"], ans:1,
+    xp:"Adjectifs démonstratifs – CET devant voyelle :\nCET + masc. sing. commençant par VOYELLE ou H muet :\n• CET avion · CET ambassadeur · CET hôtel · CET enfant\nNe pas confondre : CETTE avenue (fém.) vs CET avion (masc.)\n/ Adjetivos demostrativos:\nCET ante masc. sing. + vocal o H muda:\ncet avion · cet ambassadeur · cet hôtel\n≠ cette avenue (fem. → CETTE)" },
+
+  { topic:"Démonstratifs", q:"Complétez : « ___ après-midi, je vais à l'ambassade. »", tr:"Completa: «___ tarde, voy a la embajada.»",
+    opts:["Ce","Cet","Cette","Ces"], ans:1,
+    xp:"Adjectifs démonstratifs temporels :\n«après-midi» commence par «a» (voyelle) et est masculin → CET après-midi !\nComparer :\n• CE matin (m = consonne) · CE soir (s = consonne)\n• CET après-midi (a = voyelle → CET !)\n• CET été (é = voyelle)\n/ Adjetivos demostrativos temporales:\ncet après-midi (vocal!) · ce matin · ce soir\nCuidado: «après-midi» empieza por vocal → CET" },
+
+  { topic:"Démonstratifs", q:"Complétez : « ___ ambassadrice est très compétente. »", tr:"Completa: «___ embajadora es muy competente.»",
+    opts:["Ce","Cet","Cette","Ces"], ans:2,
+    xp:"Adjectifs démonstratifs – féminin + voyelle = CETTE :\nMême si «ambassadrice» commence par «a» (voyelle), c'est féminin → CETTE\nRègle : le genre prime sur la voyelle initiale !\n• Féminin + voyelle → CETTE : CETTE ambassadrice · CETTE avenue\n• Masculin + voyelle → CET : CET ambassadeur · CET avion\n/ Adjetivos demostrativos:\nfemenino + vocal → CETTE (nunca CET)\nCETTE ambassadrice (fem.) vs CET ambassadeur (masc.)" },
+
+  { topic:"Démonstratifs", q:"Complétez : « Je dois lire ___ rapport ce soir. »", tr:"Completa: «Debo leer ___ informe esta noche.»",
+    opts:["ce","cet","cette","ces"], ans:0,
+    xp:"Adjectifs démonstratifs – CE devant consonne :\n• CE + masc. sing. + CONSONNE : CE rapport · CE document · CE bureau\n→ «rapport» masc. sing., commence par «r» (consonne) → CE rapport\nRésumé : CE (masc.+cons.) · CET (masc.+voy./H) · CETTE (fém.) · CES (plur.)\n/ Adjetivos demostrativos:\nCE + masc. sing. + consonante: ce rapport\nResumen: CE·CET·CETTE·CES" },
+
+  { topic:"Démonstratifs", q:"Complétez : « ___ enfant parle trois langues. » (enfant = masc.)", tr:"Completa: «___ niño habla tres lenguas.» (enfant = masc.)",
+    opts:["Ce","Cet","Cette","Ces"], ans:1,
+    xp:"Adjectifs démonstratifs – CET devant voyelle :\n«enfant» commence par «e» (voyelle), masculin → CET enfant\nExemples : CET enfant · CET aéroport · CET immeuble\nRègle CET = UNIQUEMENT masc. sing. devant voyelle ou H muet\n/ Adjetivos demostrativos:\n«enfant» masc. + vocal → CET enfant\nCET = solo masc. sing. ante vocal o H muda" },
+
+  { topic:"Démonstratifs", q:"Complétez : « ___ villes sont magnifiques. »", tr:"Completa: «___ ciudades son magníficas.»",
+    opts:["Ce","Cet","Cette","Ces"], ans:3,
+    xp:"Adjectifs démonstratifs – CES pour le pluriel :\nCES + TOUS les noms au PLURIEL (masc. et fém.) :\n• CES villes (fém. plur.) · CES documents (masc. plur.)\n• CES hôtels (masc. plur. + voyelle, mais au pluriel → CES !)\nRègle : au pluriel, toujours CES, jamais CET\n/ Adjetivos demostrativos:\nCES = todos los plurales (sin excepción)\nces villes · ces documents · ces hôtels (plur. → CES, no CET)" },
+
+  // ── PRENDRE / DESCENDRE (7) ───────────────────────────────────
+  { topic:"Prendre", q:"Complétez : « Je ___ le métro chaque matin. »", tr:"Completa: «Yo ___ el metro cada mañana.»",
+    opts:["prends","prend","prenons","prennent"], ans:0,
+    xp:"PRENDRE – présent complet :\nje PRENDS · tu prends · il/elle prend\nnous prenons · vous prenez · ils/elles prennent\nNote : sing. → PRENDS/PRENDS/PREND · plur. → PRENONS/PRENEZ/PRENNENT (double N)\n→ «je» → PRENDS\n/ PRENDRE – presente:\nje PRENDS · tu prends · il prend (sin -s)\nnos. prenons · vos. prenez · ils/elles prennent (doble N)" },
+
+  { topic:"Prendre", q:"Complétez : « Ils ___ l'avion demain. »", tr:"Completa: «Ellos ___ el avión mañana.»",
+    opts:["prend","prenons","prennent","prenez"], ans:2,
+    xp:"PRENDRE – présent complet :\nje prends · tu prends · il/elle prend\nnous prenons · vous prenez · ils/elles PRENNENT\n→ «ils» → PRENNENT (double N !)\nComparer : il prend (1 N) · ils prennent (2 N)\n/ PRENDRE – presente:\ndoble N solo en ils/elles:\nil prend (un N) · ils prennent (doble N)\n→ «ils» → PRENNENT" },
+
+  { topic:"Prendre", q:"Complétez : « Vous ___ quel train ? »", tr:"Completa: «¿Ustedes ___ qué tren?»",
+    opts:["prend","prends","prenez","prennent"], ans:2,
+    xp:"PRENDRE – présent complet :\nje prends · tu prends · il/elle prend\nnous prenons · vous PRENEZ · ils/elles prennent\n→ «vous» → PRENEZ\nFamille de PRENDRE : apprendre → apprenez · comprendre → comprenez\n/ PRENDRE – presente:\nvous PRENEZ\nFamilia: apprendre→apprenez · comprendre→comprenez" },
+
+  { topic:"Prendre", q:"Complétez : « Elle ___ les escaliers. » (descendre)", tr:"Completa: «Ella ___ las escaleras.» (bajar)",
+    opts:["descendons","descends","descend","descendent"], ans:2,
+    xp:"DESCENDRE – présent complet :\nje descends · tu descends · il/elle DESCEND\nnous descendons · vous descendez · ils/elles descendent\n→ «elle» → DESCEND\nRègle verbes en -dre : pas de -t à il/elle ! (DESCEND, pas descendt)\nFamille : répondre → il répond · attendre → il attend\n/ DESCENDRE – presente:\nil/elle DESCEND (sin -t final)\nnos. descendons · vos. descendez · ils descendent" },
+
+  { topic:"Prendre", q:"Complétez : « Nous ___ des photos. »", tr:"Completa: «Nosotros ___ fotos.»",
+    opts:["prend","prenons","prenez","prennent"], ans:1,
+    xp:"PRENDRE – présent complet :\nje prends · tu prends · il/elle prend\nnous PRENONS · vous prenez · ils/elles prennent\n→ «nous» → PRENONS (un seul N !)\nNote : nous prenons (1 N) · ils prennent (2 N)\nExpressions : prendre le bus · prendre des photos · prendre un café\n/ PRENDRE – presente:\nnous PRENONS (un N) · ils prennent (doble N)\nExpresiones: prendre le bus · prendre des photos" },
+
+  { topic:"Prendre", q:"Complétez : « ___ le temps de vous reposer ! » (impératif vous)", tr:"Completa: «¡___ el tiempo de descansar!» (imperativo ustedes)",
+    opts:["Prenez","Prend","Prends","Prenons"], ans:0,
+    xp:"PRENDRE à l'impératif :\n• prends (tu) · prenons (nous) · PRENEZ (vous)\nRègle : impératif = présent sans pronom sujet\n→ vous prenez → PRENEZ !\nFamille : apprenez ! · comprenez ! · reprenez !\n/ PRENDRE – imperativo:\nPrends (tú) · Prenons (nos.) · PRENEZ (vos.)\nFamilia: apprenez! · comprenez!" },
+
+  { topic:"Prendre", q:"Complétez : « Tu ___ bien l'espagnol. » (comprendre)", tr:"Completa: «Tú ___ bien el español.» (entender)",
+    opts:["comprends","comprend","comprenez","comprennent"], ans:0,
+    xp:"COMPRENDRE – présent (même conjugaison que PRENDRE) :\nje comprends · tu COMPRENDS · il/elle comprend\nnous comprenons · vous comprenez · ils/elles comprennent\n→ «tu» → COMPRENDS\nRègle : tous les composés de PRENDRE suivent le même modèle\n/ COMPRENDRE – presenta:\nmisma conjugación que PRENDRE:\nje comprends · tu COMPRENDS · il comprend" },
+
+  // ── LIEU + IL Y A (9) ─────────────────────────────────────────
+  { topic:"Lieu", q:"Complétez : « ___ une pharmacie près d'ici ? »", tr:"Completa: «¿___ una farmacia cerca de aquí?»",
+    opts:["Est-ce qu'il y a","Il est","C'est","Il a"], ans:0,
+    xp:"IL Y A – présentation et existence :\n• IL Y A = hay (existe)\n  → Il y a une pharmacie. · Il y a des restaurants.\nQuestion : EST-CE QU'IL Y A… ? ou IL Y A… ? (intonation)\n→ il y a → la forme manquante est A → Est-ce qu'il y A une pharmacie ?\n/ IL Y A = hay:\nIl y a une pharmacie. · Il y a des restaurants.\nQuestion: Est-ce qu'il y a? ou Il y a? (intonación)" },
+
+  { topic:"Lieu", q:"Complétez : « Il y a ___ hôtel à côté. » (indéfini)", tr:"Completa: «Hay ___ hotel al lado.» (indefinido)",
+    opts:["le","du","un","une"], ans:2,
+    xp:"IL Y A + article indéfini :\n• IL Y A + UN/UNE/DES pour présenter :\n  → Il y a UN hôtel · UNE pharmacie · DES restaurants\n• NÉGATIF : IL N'Y A PAS DE :\n  → Il n'y a PAS D'hôtel.\n→ «hôtel» masc. sing. → UN hôtel\n/ IL Y A + artículo indefinido:\nIL Y A UN hôtel · UNE pharmacie · DES restaurants\nNegativo: IL N'Y A PAS DE / D'" },
+
+  { topic:"Lieu", q:"Complétez : « L'ambassade est ___ droite. »", tr:"Completa: «La embajada está a la ___ derecha.»",
+    opts:["en","à","sur","dans"], ans:1,
+    xp:"Prépositions de lieu – expressions courantes :\n• À droite = a la derecha · À gauche = a la izquierda\n• À côté de = al lado de · En face de = enfrente de\n• Devant = delante · Derrière = detrás\n• Au bout de = al final de · Au coin de = en la esquina\n→ à droite → À droite\n/ Preposiciones de lugar:\nà droite = a la derecha · à gauche = a la izquierda\nà côté de = al lado · en face de = enfrente de" },
+
+  { topic:"Lieu", q:"Complétez : « La boulangerie est ___ face de la banque. »", tr:"Completa: «La panadería está ___ frente al banco.»",
+    opts:["en","à","sur","dans"], ans:0,
+    xp:"Prépositions de lieu – EN FACE DE :\n• EN FACE DE = enfrente de\n  → La boulangerie est EN FACE DE la banque.\nAutres prépositions : à côté de · à droite de · entre · près de · loin de\n/ Preposiciones de lugar:\nEN FACE DE = enfrente de\nà côté de = al lado · près de = cerca de · devant = delante" },
+
+  { topic:"Lieu", q:"Complétez : « Pour aller à la gare, vous ___ tout droit. »", tr:"Completa: «Para ir a la estación, usted ___ todo recto.»",
+    opts:["allez","êtes","avez","faites"], ans:0,
+    xp:"Donner des directions – impératif :\n• ALLEZ tout droit = siga todo recto\n• TOURNEZ à gauche / à droite = gire a la izquierda / derecha\n• PRENEZ la rue… = tome la calle…\n• TRAVERSEZ = cruce · CONTINUEZ jusqu'à = continúe hasta\nStructure : impératif «vous» pour donner des instructions\n/ Dar indicaciones:\nAllez tout droit · Tournez à gauche/droite\nPrenez la rue… · Traversez · Continuez jusqu'à" },
+
+  { topic:"Lieu", q:"Complétez : « Le restaurant est ___ la rue Victor Hugo. »", tr:"Completa: «El restaurante está ___ la calle Victor Hugo.»",
+    opts:["à","dans","sur","en"], ans:2,
+    xp:"Prépositions de lieu pour les rues :\n• SUR + la rue : localisation (le restaurant est SUR la rue)\n• DANS + la rue : mouvement/intérieur (je marche DANS la rue)\n• À + adresse : il habite AU 5, rue Victor Hugo\nDistinguer SUR (localisation statique) vs DANS (mouvement, dedans)\n/ Preposiciones con calles:\nSUR la rue = localización: le restaurant est SUR la rue\nDANS la rue = movimiento dentro: je marche DANS la rue" },
+
+  { topic:"Lieu", q:"Complétez : « Il n'y a ___ parking ici. »", tr:"Completa: «No hay ___ estacionamiento aquí.»",
+    opts:["pas de","pas un","pas du","pas le"], ans:0,
+    xp:"IL N'Y A PAS DE – négation de il y a :\nStructure : IL N'Y A PAS DE + nom\n• Il y a un parking → Il n'y a PAS DE parking.\n• Il y a une pharmacie → Il n'y a PAS DE pharmacie.\n• Il y a des restaurants → Il n'y a PAS DE restaurants.\nDevant voyelle : PAS D' : Il n'y a PAS D'hôtel.\n/ IL N'Y A PAS DE:\nIL N'Y A PAS DE + nom (sin artículo)\nen negativo: un/une/des → PAS DE / PAS D'" },
+
+  { topic:"Lieu", q:"Choisissez la bonne traduction de « La gare est à 10 minutes à pied. »", tr:"Elige la buena traducción de «La estación está a 10 minutos a pie.»",
+    opts:["La gare est 10 minutes à pied.","La gare est à 10 minutes à pied.","La gare est en 10 minutes à pied.","La gare est dans 10 minutes."], ans:1,
+    xp:"Exprimer la distance en temps :\n• À + durée + À PIED / EN VOITURE / EN BUS :\n  → À 10 minutes À PIED · À 5 minutes EN VOITURE\nComparer :\n• À + durée = distance : à 10 minutes (a 10 minutos)\n• DANS + durée = délai : dans 10 minutes (en 10 minutos a partir de ahora)\n/ Expresar distancia:\nÀ 10 minutes à pied = a 10 minutos caminando\nDANS 10 minutes = en 10 minutos (a partir de ahora)" },
+
+  { topic:"Lieu", q:"Complétez : « Continuez ___ la rue, puis tournez à gauche. »", tr:"Completa: «Continúe ___ la calle, luego gire a la izquierda.»",
+    opts:["dans","sur","à","jusqu'au bout de"], ans:3,
+    xp:"Donner des directions – JUSQU'AU BOUT DE :\n• JUSQU'AU BOUT DE = hasta el final de\n  → Continuez JUSQU'AU BOUT DE la rue.\nAutres expressions : en face de · au coin de · à côté de · après + lieu\n/ Dar indicaciones:\nJUSQU'AU BOUT DE = hasta el final de\nau coin de = en la esquina · après la boulangerie = después de la panadería" },
+
+  // ── PARTITIF (12) ─────────────────────────────────────────────
+  { topic:"Partitif", q:"Complétez : « Je mange ___ pain. »", tr:"Completa: «Yo como ___ pan.»",
+    opts:["le","un","du","de la"], ans:2,
+    xp:"Articles partitifs – tableau complet :\n• DU + masc. sing. : du pain · du café · du lait\n• DE LA + fém. sing. : de la confiture · de la viande\n• DE L' + voyelle/H muet : de l'eau · de l'huile\n• DES + pluriel : des fruits · des légumes\nSens : quantité indéterminée (algo de)\n→ «pain» masc. sing. → DU pain\n/ Artículos partitivos:\nDU+masc. · DE LA+fem. · DE L'+vocal · DES+plural\n→ «pain» masc. → DU pain" },
+
+  { topic:"Partitif", q:"Complétez : « Elle boit ___ eau. »", tr:"Completa: «Ella bebe ___ agua.»",
+    opts:["du","de la","de l'","des"], ans:2,
+    xp:"Articles partitifs – DE L' devant voyelle :\n• DE L' devant voyelle ou H muet (masc. ou fém.) :\n  → de L'eau (fém.) · de L'huile (fém.) · de L'alcool (masc.)\nNote : L' est invariable (même forme masc. et fém.)\n→ «eau» fém., commence par «e» → DE L'eau\n/ Artículos partitivos:\nDE L' + vocal o H muda (masc. o fem.)\nde l'eau · de l'huile · de l'alcool" },
+
+  { topic:"Partitif", q:"Complétez : « Il y a ___ salade dans le frigo. »", tr:"Completa: «Hay ___ ensalada en el refrigerador.»",
+    opts:["du","de l'","de la","des"], ans:2,
+    xp:"Articles partitifs – DE LA pour le féminin :\n• DE LA + fém. sing. (commençant par CONSONNE) :\n  → de la salade · de la viande · de la confiture\nComparer : de la salade (s=cons.) · de l'eau (e=voyelle)\n→ «salade» fém. sing., commence par «s» → DE LA salade\n/ Artículos partitivos:\nDE LA + fem. cons.: de la salade · de la viande\nDE L' + vocal: de l'eau" },
+
+  { topic:"Partitif", q:"Complétez : « Nous prenons ___ café le matin. »", tr:"Completa: «Nosotros tomamos ___ café por la mañana.»",
+    opts:["le","un","du","de la"], ans:2,
+    xp:"Articles partitifs vs définis vs indéfinis :\n• DU = quantité non définie → prenons DU café\n• LE café = café en général : J'aime LE café.\n• UN café = une tasse : Je prends UN café.\nDistinguer :\n• Je prends UN café. (une tasse – indéfini)\n• Je prends DU café. (quantité – partitif)\n• J'aime LE café. (en général – défini)\n/ Artículos: DU vs LE vs UN:\nDU café = cantidad partitiva\nLE café = café en general · UN café = una taza" },
+
+  { topic:"Partitif", q:"Complétez : « Je ne mange pas ___ viande. » (négatif)", tr:"Completa: «Yo no como ___ carne.» (negativo)",
+    opts:["du","de la","de","des"], ans:2,
+    xp:"Articles partitifs à la NÉGATIVE :\nRègle : DU / DE LA / DE L' / DES → DE (ou D' devant voyelle)\n• Il mange de la viande → Il ne mange PAS DE viande.\n• Elle boit du café → Elle ne boit PAS DE café.\n• Il boit de l'eau → Il ne boit PAS D'eau.\n→ «viande» après négation → PAS DE viande\n/ Partitivo en NEGATIVO:\ndu/de la/de l'/des → DE (o D' ante vocal)\nIl ne mange PAS DE viande. · Il ne boit PAS D'eau." },
+
+  { topic:"Partitif", q:"Complétez : « Il y a ___ beurre dans ce gâteau. »", tr:"Completa: «Hay ___ mantequilla en este pastel.»",
+    opts:["le","un","du","de la"], ans:2,
+    xp:"Articles partitifs – DU pour les matières masculines :\n• DU = DE + LE → matières/aliments masculins :\n  → du beurre · du sucre · du lait · du sel · du riz\nTest : «une certaine quantité de beurre» → DU beurre ✓\n→ «beurre» masc. → DU beurre\n/ Artículos partitivos:\nDU + masc.: du beurre · du sucre · du lait\nTest: ¿cierta cantidad de? → sí → partitivo" },
+
+  { topic:"Partitif", q:"Complétez : « Je voudrais ___ eau, s'il vous plaît. »", tr:"Completa: «Quisiera ___ agua, por favor.»",
+    opts:["du","de la","de l'","des"], ans:2,
+    xp:"Articles partitifs – DE L' devant voyelle :\n«eau» commence par «e» → DE L'eau\nUsage au restaurant : Je voudrais DE L'eau · DU vin · DE LA bière · DES fruits\nRègle : masc.→DU · fém.→DE LA · voyelle→DE L' · pluriel→DES\n/ Partitivo en restaurante:\nDE L'eau · DU vin · DE LA bière · DES fruits" },
+
+  { topic:"Partitif", q:"Complétez : « Vous avez ___ allergies alimentaires ? »", tr:"Completa: «¿Tienen ustedes ___ alergias alimentarias?»",
+    opts:["des","du","de la","de l'"], ans:0,
+    xp:"Articles partitifs – DES au pluriel :\n• DES = DE + LES → quantité indéfinie au pluriel\n  → des allergies · des vitamines · des légumes · des fruits\n→ «allergies» pluriel → DES allergies\nNote : DES partitif et DES indéfini pluriel sont identiques en forme\n/ Partitivo plural:\nDES + plural: des allergies · des vitamines\n→ «allergies» plural → DES allergies" },
+
+  { topic:"Partitif", q:"Laquelle utilise le partitif correctement ?", tr:"¿Cuál usa el partitivo correctamente?",
+    opts:["Je mange une pain.","Je mange de pain.","Je mange du pain.","Je mange le pain aujourd'hui."], ans:2,
+    xp:"Choix de l'article avec les aliments :\n• DU pain = partitif masc. (correct)\n• LE pain = défini (pain spécifique)\n• UN pain = indéfini (une baguette entière)\n• «une pain» = FAUX (pain est masculin !)\n→ DU pain = partitif masculin singulier ✓\n/ Artículos con alimentos:\nDU pain = partitivo (masc. sing.) ✓\n«une pain» = FALSO (pain es masculino)\nLE pain = definido · UN pain = indefinido" },
+
+  { topic:"Partitif", q:"Complétez : « Elle achète ___ légumes frais. »", tr:"Completa: «Ella compra ___ verduras frescas.»",
+    opts:["du","de la","de l'","des"], ans:3,
+    xp:"Articles partitifs – DES au pluriel :\n• DES + TOUS les noms pluriels (masc. ou fém.) :\n  → des légumes · des fruits · des œufs · des carottes\n→ «légumes» pluriel → DES légumes\nRègle : DU (masc.) · DE LA (fém.) · DE L' (voyelle) · DES (pluriel)\n/ Partitivo:\nDES + plural: des légumes · des fruits · des œufs\nResumen: du/de la/de l'/des" },
+
+  { topic:"Partitif", q:"Complétez : « Il ne prend pas ___ sucre dans son café. »", tr:"Completa: «Él no toma ___ azúcar en su café.»",
+    opts:["du","de le","de","de la"], ans:2,
+    xp:"Partitif à la NÉGATIVE :\nDU/DE LA/DE L'/DES → DE (ou D') après NE…PAS :\n• Il prend DU sucre → Il ne prend PAS DE sucre.\n• Elle mange DE LA viande → Elle ne mange PAS DE viande.\n• Il boit DE L'alcool → Il ne boit PAS D'alcool.\nException : avec ÊTRE → Ce n'est PAS DE LA crème fraîche.\n/ Partitivo en negativo:\nDU/DE LA/DE L'/DES → DE o D'\nIl ne prend pas DE sucre. · Exception: Ce n'est pas de la crème." },
+
+  { topic:"Partitif", q:"Complétez : « Pour ce plat, il faut ___ riz et ___ légumes. »", tr:"Completa: «Para este plato, hace falta ___ arroz y ___ verduras.»",
+    opts:["du … des","de le … de les","le … les","la … les"], ans:0,
+    xp:"Articles partitifs combinés :\n• DU riz (riz = masc. sing.) · DES légumes (légumes = pluriel)\nExpressions culinaires :\n• Il faut DU beurre + DU sucre + DE LA farine + DES œufs\n• Il faut DE L'huile + DES épices\n/ Partitivo combinado:\nDU riz (masc. sing.) + DES légumes (plural)\nIl faut DU beurre + DE LA farine + DES œufs" },
+
+  { topic:"Partitif", q:"Complétez : « Vous voulez ___ thé ou ___ café ? »", tr:"Completa: «¿Quieren ___ té o ___ café?»",
+    opts:["du … du","de la … du","du … de la","du … de l'"], ans:0,
+    xp:"Articles partitifs – thé et café :\n• thé = masculin → DU thé\n• café = masculin → DU café\n→ Vous voulez DU thé ou DU café ?\nRègle : DU + masc. sing. pour les boissons masculines\nComparer : du thé · du café · du lait · du vin · de la bière (fém.)\n/ Artículos partitivos con bebidas:\nthé (masc.) → DU thé · café (masc.) → DU café\nbière (fem.) → DE LA bière · eau (fem.) → DE L'eau" },
+
+  // ── PRONOMS TONIQUES (7) ──────────────────────────────────────
+  { topic:"Ton. pronoms", q:"Complétez : « C'est ___ qui parle. » (moi)", tr:"Completa: «Soy ___ quien habla.» (yo)",
+    opts:["je","me","moi","m'"], ans:2,
+    xp:"Pronoms toniques – tableau complet :\nJe→MOI · Tu→TOI · Il→LUI · Elle→ELLE\nNous→NOUS · Vous→VOUS · Ils→EUX · Elles→ELLES\nUsages :\n1. Après C'EST : C'est MOI · C'est LUI\n2. Après préposition : avec MOI · pour TOI · chez LUI\n3. Pour insister : MOI, je travaille\n4. Seul : Qui est là ? — MOI.\n/ Pronombres tónicos:\nJe→MOI · Tu→TOI · Il→LUI · Ils→EUX · Elles→ELLES\nUsos: après C'EST · après préposition · insistance" },
+
+  { topic:"Ton. pronoms", q:"Complétez : « Je viens avec ___ . » (= toi)", tr:"Completa: «Yo vengo contigo.» (= tú)",
+    opts:["te","tu","toi","t'"], ans:2,
+    xp:"Pronoms toniques après préposition :\nAprès préposition → pronom tonique :\n• avec MOI/TOI/LUI/ELLE/NOUS/VOUS/EUX/ELLES\n• pour MOI · sans LUI · chez ELLE · devant NOUS\n→ après «avec» → pronom tonique TOI\nRègle : après préposition, jamais pronom sujet/objet\n/ Pronombres tónicos después de preposición:\navec MOI / avec TOI / avec LUI / avec EUX\n→ después de preposición: siempre pronombre tónico" },
+
+  { topic:"Ton. pronoms", q:"Complétez : « ___, il arrive toujours en retard. » (insistance)", tr:"Completa: «___, él llega siempre tarde.» (énfasis)",
+    opts:["Il","Lui","Le","Se"], ans:1,
+    xp:"Pronoms toniques pour l'insistance :\nDoubler le sujet avec le pronom tonique :\n• MOI, je travaille. · TOI, tu ris.\n• LUI, il arrive en retard. · ELLE, elle est à l'heure.\n• EUX, ils ne font rien.\n→ «il» → pronom tonique LUI\nStructure : TONIQUE + virgule + sujet + verbe\n/ Pronombres tónicos para énfasis:\nMOI, je travaille. · LUI, il arrive en retard.\n→ «il» → LUI · Structure: TÓNICO, sujeto + verbo" },
+
+  { topic:"Ton. pronoms", q:"Complétez : « Cette valise est à ___ . » (= à elles)", tr:"Completa: «Esta maleta es de ___ .» (= de ellas)",
+    opts:["eux","elles","leur","leurs"], ans:1,
+    xp:"Pronoms toniques pour la possession :\n«être à» + pronom tonique = pour exprimer la possession :\n• C'est à MOI / TOI / LUI / ELLE / NOUS / VOUS / EUX / ELLES\n→ «elles» → pronom tonique ELLES\nEUX = masculin pluriel · ELLES = féminin pluriel\n/ Pronombres tónicos para posesión:\nêtre à + tónico: c'est à MOI · c'est à ELLES\nEUX = masc. plur. · ELLES = fem. plur." },
+
+  { topic:"Ton. pronoms", q:"Complétez : « Ni lui ni ___ ne savent. » (= ni elles)", tr:"Completa: «Ni él ni ___ saben.» (= ni ellas)",
+    opts:["eux","elles","leur","il"], ans:1,
+    xp:"Pronoms toniques avec NI…NI :\nAprès NI → pronom tonique :\n• Ni LUI ni ELLE ne sait.\n• Ni MOI ni TOI ne pouvons décider.\n• Ni EUX ni ELLES ne sont venus.\n→ «elles» → ELLES\n/ Pronombres tónicos con NI…NI:\nNi LUI ni ELLE · Ni EUX ni ELLES\n→ «elles» → ELLES (pronombre tónico)" },
+
+  { topic:"Ton. pronoms", q:"Complétez : « Elle est plus grande que ___ . » (= que moi)", tr:"Completa: «Ella es más alta que ___ .» (= que yo)",
+    opts:["je","me","moi","m'"], ans:2,
+    xp:"Pronoms toniques dans les comparaisons :\nAprès «que» (comparaison) → pronom tonique :\n• Il est plus grand que MOI.\n• Tu travailles autant que LUI.\n• Nous sommes aussi compétents qu'EUX.\n→ après «que» → MOI\nRègle : après QUE · comme · ni · si → pronom tonique\n/ Pronombres tónicos en comparaciones:\nIl est plus grand que MOI.\nAutant que LUI · Aussi bon qu'EUX\n→ después de «que»: pronombre tónico" },
+
+  { topic:"Ton. pronoms", q:"Qui est le pronom tonique de «nous» ?", tr:"¿Cuál es el pronombre tónico de «nous»?",
+    opts:["on","eux","nous","vous"], ans:2,
+    xp:"Pronoms toniques – NOUS et VOUS :\nNOUS = pronom sujet ET tonique (forme identique)\nVOUS = pronom sujet ET tonique (forme identique)\n• Nous sommes là. (sujet) · C'est nous. (tonique)\n• Vous parlez bien. (sujet) · C'est à vous. (tonique)\nSeuls MOI/TOI/LUI/EUX/ELLES diffèrent du pronom sujet\n/ Pronombres tónicos:\nNOUS y VOUS = idénticos como sujeto y tónico\nJe→MOI · Tu→TOI · Il→LUI · Ils→EUX · Elles→ELLES" },
+
+  // ── PRONOM EN (7) ─────────────────────────────────────────────
+  { topic:"Pronom EN", q:"Remplacez : « Il mange du pain. » → « Il ___ mange. »", tr:"Reemplaza: «Él come pan.» → «Él ___ come.»",
+    opts:["le","la","en","y"], ans:2,
+    xp:"Pronom EN – remplace DU/DE LA/DE L'/DES + nom :\n• Il mange DU pain → Il EN mange.\n• Elle boit DE L'eau → Elle EN boit.\n• Nous avons DES collègues → Nous EN avons.\nPosition : AVANT le verbe\n/ Pronombre EN:\nEN reemplaza DU/DE LA/DE L'/DES + nombre\nIl mange DU pain → Il EN mange.\nPositión: antes del verbo" },
+
+  { topic:"Pronom EN", q:"Remplacez : « Tu veux des croissants ? – Oui, j'___ veux. »", tr:"Reemplaza: «¿Quieres croissants? – Sí, ___ quiero.»",
+    opts:["les","en","des","y"], ans:1,
+    xp:"Pronom EN avec les articles indéfinis :\n• EN remplace DES + nom pluriel :\n  → Tu veux DES croissants ? → J'EN veux.\nEN + quantité : J'EN veux DEUX. · Il y EN a TROIS.\n→ J'EN veux (quantité non précisée) ou J'EN veux deux.\n/ Pronombre EN con indefinido plural:\nEN reemplaza DES + nombre:\nTu veux DES croissants? → J'EN veux.\nCon cantidad: J'EN veux deux." },
+
+  { topic:"Pronom EN", q:"Remplacez : « Vous avez besoin de vacances ? – Oui, nous ___ avons besoin. »", tr:"Reemplaza: «¿Necesitan vacaciones? – Sí, ___ necesitamos.»",
+    opts:["les","en","y","leur"], ans:1,
+    xp:"Pronom EN avec les expressions verbales en DE :\n• avoir BESOIN DE qch → EN avoir besoin\n• avoir ENVIE DE qch → EN avoir envie\n• avoir PEUR DE qch → EN avoir peur\n• parler DE qch → EN parler\n→ avoir besoin DE vacances → EN avoir besoin\n/ Pronombre EN con expresiones verbales:\nhaver BESOIN DE → EN avoir besoin\nhaver ENVIE DE → EN avoir envie · parler DE → EN parler" },
+
+  { topic:"Pronom EN", q:"Complétez : « Tu as des enfants ? – Non, je n'___ ai pas. »", tr:"Completa: «¿Tienes hijos? – No, no ___ tengo.»",
+    opts:["les","en","y","des"], ans:1,
+    xp:"Pronom EN à la négative :\nStructure : NE + EN + verbe + PAS\n→ Je n'EN ai pas. · Il n'EN mange pas.\nNote : EN entre NE et le verbe :\n→ je N'EN ai PAS (pas «je EN n'ai pas»)\nEn positif + quantité : J'EN ai deux.\n/ Pronombre EN en negativo:\nNE + EN + verbe + PAS:\nJe n'EN ai pas. · Il n'EN mange pas." },
+
+  { topic:"Pronom EN", q:"Remplacez : « Il revient de Paris. » → « Il ___ revient. »", tr:"Reemplaza: «Él regresa de París.» → «Él ___ regresa.»",
+    opts:["y","en","lui","de"], ans:1,
+    xp:"Pronom EN vs Y pour les lieux :\n• EN = remplace DE + lieu (origine) : revenir DE Paris → EN revenir\n• Y = remplace À + lieu (direction) : aller À Paris → Y aller\nDistinguer :\n• Il va À Paris → Il Y va.\n• Il revient DE Paris → Il EN revient.\n/ Pronombre EN vs Y:\nEN = remplace DE + lieu: revenir DE Paris → en revenir\nY = remplace À + lieu: aller À Paris → y aller" },
+
+  { topic:"Pronom EN", q:"Complétez : « Combien de langues parles-tu ? – J'___ parle trois. »", tr:"Completa: «¿Cuántos idiomas hablas? – ___ hablo tres.»",
+    opts:["y","en","les","des"], ans:1,
+    xp:"Pronom EN + quantité :\nStructure : EN + quantité (après le verbe) :\n• Combien de langues parles-tu ? → J'EN parle TROIS.\n• Tu veux des croissants ? → J'EN veux DEUX.\n• Il a des enfants ? → Il EN a QUATRE.\nRègle : la quantité se place APRÈS le verbe\n/ Pronombre EN + cantidad:\nJ'EN parle TROIS. · J'EN veux DEUX. · Il EN a QUATRE.\nCantidad después del verbo" },
+
+  { topic:"Pronom EN", q:"Futur proche avec EN : Choisissez la bonne forme : « Je vais ___ prendre. »", tr:"Futuro próximo con EN: elige la forma correcta: «Voy a tomar de eso.»",
+    opts:["Je vais prendre en.","Je en vais prendre.","Je vais en prendre.","J'en vais prendre."], ans:2,
+    xp:"Pronom EN au futur proche (aller + infinitif) :\nStructure : aller (conjugué) + EN + infinitif\n→ Je vais EN prendre. ✓\nEN se place AVANT l'INFINITIF :\n• Je vais EN manger. · Tu vas EN boire. · Il va EN acheter.\nComparer présent : J'EN prends. (EN avant le verbe fini)\n/ Pronombre EN con futuro próximo:\naller + EN + infinitivo:\nJe vais EN prendre. · Tu vas EN boire.\nEN antes del infinitivo (no del auxiliaire)" },
+
+  // ── BOIRE / SERVIR (6) ────────────────────────────────────────
+  { topic:"Boire/Servir", q:"Complétez : « Je ___ du café le matin. » (boire)", tr:"Completa: «Yo ___ café por la mañana.» (beber)",
+    opts:["bois","boit","buvons","boivent"], ans:0,
+    xp:"BOIRE – présent complet :\nje BOIS · tu bois · il/elle boit\nnous buvons · vous buvez · ils/elles boivent\nNote : Singulier → BOI- · nous/vous → BUV- · ils → BOIV-\n→ «je» → BOIS\n/ BOIRE – presente completo:\nje BOIS · tu bois · il boit\nnos. buvons · vos. buvez · ils boivent\nRadical: BOI- (sing.) · BUV- (nos./vos.) · BOIV- (ils)" },
+
+  { topic:"Boire/Servir", q:"Complétez : « Nous ___ du thé chaque après-midi. » (boire)", tr:"Completa: «Nosotros ___ té cada tarde.» (beber)",
+    opts:["buvons","boivent","buvez","boit"], ans:0,
+    xp:"BOIRE – présent complet :\nje bois · tu bois · il/elle boit\nnous BUVONS · vous buvez · ils/elles boivent\n→ «nous» → BUVONS (radical BUV-)\nNote : sing. BOI- · nous BUVONS · ils BOIVENT (3 radicaux différents !)\n/ BOIRE – presente:\nnous BUVONS (radical BUV-)\nSingular: BOI- · Plural (nos./vos.): BUV- · ils: BOIV-" },
+
+  { topic:"Boire/Servir", q:"Complétez : « Le serveur ___ le repas aux clients. » (servir)", tr:"Completa: «El mesero ___ la comida a los clientes.» (servir)",
+    opts:["sers","servent","sert","servons"], ans:2,
+    xp:"SERVIR – présent complet :\nje sers · tu sers · il/elle SERT\nnous servons · vous servez · ils/elles servent\nNote : verbe en -IR type «partir» : sing. → SERS/SERS/SERT · plur. → SERVONS/SERVEZ/SERVENT\n→ «le serveur» (3e sing.) → SERT\n/ SERVIR – presente:\nje sers · tu sers · il/elle SERT\nnos. servons · vos. servez · ils servent" },
+
+  { topic:"Boire/Servir", q:"Complétez : « Ils ___ du vin rouge. » (boire)", tr:"Completa: «Ellos ___ vino tinto.» (beber)",
+    opts:["buvons","boivent","boit","buvez"], ans:1,
+    xp:"BOIRE – présent complet :\nje bois · tu bois · il/elle boit\nnous buvons · vous buvez · ils/elles BOIVENT\n→ «ils» → BOIVENT (radical BOIV-)\nComparer : il boit (BOI-) · nous buvons (BUV-) · ils boivent (BOIV-)\n/ BOIRE – presente:\nils/elles BOIVENT (radical BOIV-)\nil boit (BOI-) · nous buvons (BUV-) · ils boivent (BOIV-)" },
+
+  { topic:"Boire/Servir", q:"Complétez : « Nous ___ les clients à 19h. » (servir)", tr:"Completa: «Nosotros ___ a los clientes a las 19h.» (servir)",
+    opts:["sert","servent","servons","servez"], ans:2,
+    xp:"SERVIR – présent complet :\nje sers · tu sers · il/elle sert\nnous SERVONS · vous servez · ils/elles servent\n→ «nous» → SERVONS\nExpression : ça SERT à quoi ? = ¿para qué sirve?\n/ SERVIR – presente:\nnous SERVONS · vous servez · ils servent\nExpresión: ça sert à quoi? = ¿para qué sirve?" },
+
+  { topic:"Boire/Servir", q:"Complétez : « Qu'est-ce que vous ___ comme boisson ? » (servir)", tr:"Completa: «¿Qué ___ ustedes como bebida?» (servir)",
+    opts:["servent","sert","servez","servons"], ans:2,
+    xp:"SERVIR – présent complet :\nje sers · tu sers · il/elle sert\nnous servons · vous SERVEZ · ils/elles servent\n→ «vous» → SERVEZ\nExpressions : Qu'est-ce que vous servez ? · On sert le dîner à 20h.\n/ SERVIR – presente:\nvous SERVEZ\nExpresiones: on sert · le restaurant sert des plats mexicains" },
+
+  // ── IMPARFAIT (7) ─────────────────────────────────────────────
+  { topic:"Imparfait", q:"Complétez : « Quand j'étais enfant, j'___ le football. » (aimer)", tr:"Completa: «Cuando era niño, yo ___ el fútbol.» (gustar)",
+    opts:["aimais","aime","aimait","aimé"], ans:0,
+    xp:"IMPARFAIT – formation :\nRadical = forme «NOUS» au présent + terminaisons :\n-AIS · -AIS · -AIT · -IONS · -IEZ · -AIENT\nAIMER : nous aimons → radical AIM-\nje AIMAIS · tu aimais · il/elle aimait\nnous aimions · vous aimiez · ils aimaient\nUsage : habitude passée, description\n/ IMPARFAIT – formación:\nRadical = «NOUS» présent + -ais/-ais/-ait/-ions/-iez/-aient\naimer: nous aimons → AIM- → je AIMAIS" },
+
+  { topic:"Imparfait", q:"Complétez : « Il ___ à Paris quand il était jeune. » (habiter)", tr:"Completa: «Él ___ en París cuando era joven.» (vivir)",
+    opts:["habitait","habitais","habiter","habitera"], ans:0,
+    xp:"IMPARFAIT – HABITER :\nHABITER : nous habitons → radical HABIT-\nje habitais · tu habitais · il/elle HABITAIT\nnous habitions · vous habitiez · ils habitaient\n→ «il» → HABITAIT\nUsage : description dans le passé\n/ IMPARFAIT – HABITER:\nhabit- + ait → HABITAIT\n→ «il» → HABITAIT (descripción en pasado)" },
+
+  { topic:"Imparfait", q:"Complétez : « Nous ___ souvent au restaurant. » (aller)", tr:"Completa: «Nosotros ___ seguido al restaurante.» (ir)",
+    opts:["allons","allaient","allions","irons"], ans:2,
+    xp:"ALLER à l'imparfait :\nALLER : radical = ALL- (régulier à l'imparfait)\nje allais · tu allais · il/elle allait\nnous ALLIONS · vous alliez · ils/elles allaient\n→ «nous» → ALLIONS\nATTENTION : ÊTRE est irrégulier à l'imparfait : radical ÉT-\n→ j'étais · tu étais · il était · nous étions · vous étiez · ils étaient\n/ ALLER al imparfait:\nALLER → ALL- (regular): nous ALLIONS\nATENCIÓN: ÊTRE irregular: j'étais · tu étais · il était..." },
+
+  { topic:"Imparfait", q:"Complétez : « Il ___ toujours du café au bureau. » (boire)", tr:"Completa: «Él ___ siempre café en la oficina.» (beber)",
+    opts:["boit","buvait","boirait","boire"], ans:1,
+    xp:"BOIRE à l'imparfait :\nBOIRE : radical = BUV- (nous buvons → buv-)\nje buvais · tu buvais · il/elle BUVAIT\nnous buvions · vous buviez · ils buvaient\n→ «il» → BUVAIT\nRègle : radical imparfait = radical «nous» présent\n/ BOIRE al imparfait:\nRadical = nous BUVONS → BUV-\nil/elle BUVAIT · je buvais · nous buvions" },
+
+  { topic:"Imparfait", q:"Complétez : « Vous ___ à l'ambassade ? » (travailler – imparfait)", tr:"Completa: «¿Ustedes ___ en la embajada?» (trabajar – imparfait)",
+    opts:["travaillez","travailliez","travaillaient","travailler"], ans:1,
+    xp:"TRAVAILLER à l'imparfait :\nTRAVAILLER : nous travaillons → radical TRAVAILL-\nje travaillais · tu travaillais · il travaillait\nnous travaillions · vous TRAVAILLIEZ · ils travaillaient\n→ «vous» → TRAVAILLIEZ\nDistinguer : vous travaillez (présent) vs vous travailliez (imparfait)\n/ TRAVAILLER al imparfait:\nRad. = travaillons → TRAVAILL-\nvous TRAVAILLIEZ (imparfait) ≠ vous travaillez (presente)" },
+
+  { topic:"Imparfait", q:"Choisissez l'imparfait correct : « Quand j'étais petit, je ___ beaucoup. » (lire)", tr:"Elige el imparfait correcto: «Cuando era pequeño, yo ___ mucho.» (leer)",
+    opts:["lisais","lis","lirais","lirai"], ans:0,
+    xp:"LIRE à l'imparfait :\nLIRE : nous lisons → radical LIS-\nje LISAIS · tu lisais · il/elle lisait\nnous lisions · vous lisiez · ils lisaient\n→ «je» → LISAIS\nDistinguer : je lis (présent) · je LISAIS (imparfait) · je lirai (futur)\n/ LIRE al imparfait:\nLIRE → lis- (nous lisons)\nje LISAIS (hábito pasado)\nje lis (presente) · je LISAIS (imparfait) · je lirai (futuro)" },
+
+  { topic:"Imparfait", q:"Quel temps verbal utilise-t-on pour une habitude passée ?", tr:"¿Qué tiempo verbal se usa para un hábito pasado?",
+    opts:["Présent","Futur simple","Imparfait","Passé composé"], ans:2,
+    xp:"Imparfait vs Passé composé – usages :\nIMPARFAIT → description, habitude, état passé :\n• Tous les jours, je LISAIS le journal. (habitude)\n• Il FAISAIT beau. (description)\n• Elle ÉTAIT fatiguée. (état)\nPASSÉ COMPOSÉ → action précise, terminée :\n• Hier, j'AI LU le journal. · Il EST PARTI à 8h.\n→ «habitude passée» = IMPARFAIT\n/ Imparfait vs Passé composé:\nIMPARFAIT: habitude · description · état\nPASSÉ COMPOSÉ: acción puntual · evento terminado" },
+
+  // ── MIXTE (3) ─────────────────────────────────────────────────
+  { topic:"Mixte", q:"Complétez : « ___ billet est pour demain. » (billet = masc. + cons.)", tr:"Completa: «___ boleto es para mañana.» (masc. + cons.)",
+    opts:["Cet","Cette","Ce","Ces"], ans:2,
+    xp:"Adjectifs démonstratifs – récapitulatif :\n• CE + masc. + CONSONNE : CE billet · CE train · CE bus\n• CET + masc. + VOYELLE/H : CET avion · CET homme\n• CETTE + fém. : CETTE gare · CETTE ville\n• CES + PLURIEL : CES billets · CES trains\n→ «billet» masc. sing., commence par «b» (consonne) → CE billet\n/ Adjetivos demostrativos:\nCE+masc.cons. · CET+masc.vocal · CETTE+fem. · CES+plural\n→ «billet» masc. cons. → CE billet" },
+
+  { topic:"Mixte", q:"Complétez : « Demain, je ___ à Lyon. » (aller – futur simple)", tr:"Completa: «Mañana, yo ___ a Lyon.» (ir – futuro simple)",
+    opts:["vais","irai","allais","irais"], ans:1,
+    xp:"ALLER au futur simple :\nALLER IRRÉGULIER – radical = IR-\nje IRAI · tu iras · il/elle ira · nous irons · vous irez · ils iront\nDistinguer : je vais (présent) · j'IRAI (futur) · j'irais (conditionnel)\n→ «demain» → futur simple → j'IRAI\n/ ALLER al futuro:\nIRREGULAR: radical IR-\nje IRAI (futuro) ≠ je vais (presente) ≠ j'irais (conditionnel)\n→ demain → futur → IRAI" },
+
+  { topic:"Mixte", q:"Complétez : « Est-ce qu'il y ___ une réunion ce matin ? »", tr:"Completa: «¿___ una reunión esta mañana?»",
+    opts:["est","a","en","avait"], ans:1,
+    xp:"IL Y A – structure complète :\n• IL Y A = hay (présent) : Il y A une réunion.\n• IL N'Y A PAS DE = no hay\n• IL Y AVAIT = había (imparfait)\n• IL Y AURA = habrá (futur)\nQuestion : Est-ce qu'il y A… ? ou Y A-T-IL… ?\n→ La structure est IL Y A → forme manquante = A\n/ IL Y A – estructura:\nIL Y A = hay · IL Y AVAIT = había · IL Y AURA = habrá\nEst-ce qu'il y A une réunion? (forma presente: A)" }
+
+];
+
+
+/* ── LOGIQUE ── */
+let session = [], idx = 0, score = 0, answered = false;
+
+function shuffle(a) {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+function startSession() {
+  session = shuffle(BANK).slice(0, 10);
+  idx = 0; score = 0; answered = false;
+  document.getElementById('score-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display  = 'flex';
+  document.getElementById('quiz-screen').style.flexDirection = 'column';
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = session[idx];
+  answered = false;
+  document.getElementById('prog-text').textContent  = `Question ${idx + 1} / 10`;
+  document.getElementById('score-live').textContent = `Score : ${score}`;
+  document.getElementById('prog-fill').style.width  = `${(idx / 10) * 100}%`;
+  document.getElementById('topic-tag').textContent  = q.topic;
+  document.getElementById('q-text').textContent     = q.q;
+  document.getElementById('q-tr').textContent       = q.tr;
+
+  const opts = shuffle(q.opts.map((t, i) => ({ t, ok: i === q.ans })));
+  const cont = document.getElementById('options');
+  cont.innerHTML = '';
+  opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className       = 'opt-btn';
+    btn.dataset.correct = o.ok;
+    btn.innerHTML       = `<span class="key-hint">${i + 1}</span>${o.t}`;
+    btn.addEventListener('click', () => handleAnswer(btn, q));
+    cont.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.style.display = 'none'; fb.className = 'feedback';
+  document.getElementById('btn-next').style.display = 'none';
+}
+
+function handleAnswer(sel, q) {
+  if (answered) return;
+  answered = true;
+  const ok = sel.dataset.correct === 'true';
+  if (ok) score++;
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.correct === 'true') b.classList.add('correct');
+    else if (b === sel && !ok)        b.classList.add('wrong');
+  });
+  const fb = document.getElementById('feedback');
+  fb.style.display = 'block';
+  fb.className = 'feedback ' + (ok ? 'correct' : 'wrong');
+  document.getElementById('fb-head').textContent = ok
+    ? '✓ Correct !'
+    : `✗ Incorrect — La bonne réponse est : ${q.opts[q.ans]}`;
+  document.getElementById('fb-body').textContent = q.xp;
+  document.getElementById('score-live').textContent = `Score : ${score}`;
+  const nb = document.getElementById('btn-next');
+  nb.style.display = 'block';
+  nb.textContent   = idx < 9 ? 'Question suivante →' : 'Voir le résultat →';
+}
+
+function nextQuestion() {
+  idx++;
+  if (idx < 10) showQuestion();
+  else showScore();
+}
+
+function showScore() {
+  document.getElementById('quiz-screen').style.display  = 'none';
+  document.getElementById('score-screen').style.display = 'flex';
+  document.getElementById('sc-num').textContent = score;
+  document.getElementById('sc-pct').textContent = `${score * 10} %`;
+  const msgs = [
+    [10, '\U0001F3C6 Parfait ! Félicitations !'],
+    [8,  '⭐ Excellent ! Bravo !'],
+    [6,  '\U0001F44D Bien ! Continuez à réviser.'],
+    [4,  '\U0001F4DA Pas mal. Révisez les points difficiles.'],
+    [0,  '\U0001F4AA Continuez ! La pratique paie toujours.']
+  ];
+  document.getElementById('sc-msg').textContent =
+    (msgs.find(([min]) => score >= min) || msgs[msgs.length - 1])[1];
+}
+
+function goToCover() {
+  document.getElementById('cover').classList.remove('hidden');
+}
+
+function restart()  { switchTab('quiz'); startSession(); }
+
+function switchTab(tab) {
+  ['quiz','grammar'].forEach(t => {
+    document.getElementById('pane-' + t).classList.toggle('active', t === tab);
+    document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
+  });
+}
+
+function commencer() {
+  document.getElementById('cover').classList.add('hidden');
+  startSession();
+}
+
+document.addEventListener('keydown', e => {
+  const key = e.key;
+  if (['1','2','3','4'].includes(key)) {
+    if (answered) return;
+    const btns = document.querySelectorAll('.opt-btn:not(:disabled)');
+    const i = parseInt(key) - 1;
+    if (btns[i]) btns[i].click();
+  }
+  if ((key === 'Enter' || key === ' ') && answered) {
+    e.preventDefault();
+    const nb = document.getElementById('btn-next');
+    if (nb.style.display !== 'none') nb.click();
+  }
+});
+</script>
+</body>
+</html>
